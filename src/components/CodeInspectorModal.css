@@ -15,6 +15,12 @@
   top: 112px;
 }
 
+.specimen-code-fab-wrap.is-chapter {
+  position: relative;
+  top: auto;
+  padding-top: 10px;
+}
+
 .specimen-code-fab-inner {
   display: flex;
   align-items: center;

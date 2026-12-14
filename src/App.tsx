@@ -119,9 +119,15 @@ import { PrismCausticStage } from './components/PrismCausticStage';
 import { IridescentRibbon } from './components/IridescentRibbon';
 import { EditorialKineticGrid } from './components/EditorialKineticGrid';
 
+import { ClannadSpring } from './components/ClannadSpring';
+import { ClannadSummer } from './components/ClannadSummer';
+import { ClannadAutumn } from './components/ClannadAutumn';
+import { ClannadWinter } from './components/ClannadWinter';
+
 type ViewMode = 'gallery' | 'scroll';
 type FilterGroup =
   | '全部'
+  | 'CLANNAD 四季'
   | '光影与 VFX'
   | '文字排版'
   | '前端 UI 设计'
@@ -145,7 +151,8 @@ interface SpecimenMeta extends CommandSpecimenItem {
 }
 
 const GROUP_META: GroupMeta[] = [
-  { key: '全部', label: '全部', accent: '#f4f5f7', desc: '全馆 100 件典藏交互动效参考（高定光影、电影级排版与前端 UI 置顶，趣味实验沉底）' },
+  { key: '全部', label: '全部', accent: '#f4f5f7', desc: '全馆交互动效参考：四季短章、电影级光影、动态排版与前端 UI' },
+  { key: 'CLANNAD 四季', label: 'CLANNAD 四季', accent: '#f5a4c2', desc: '沿樱坂出发，经过风铃河岸与枫色山坡，循雪中的灯光回家。' },
   { key: '光影与 VFX', label: '光影与 VFX', accent: '#10b981', desc: 'WebGL 视界黑洞、棱镜色散、虹彩丝绸、极地极光、体积烟雾烟花、22K 星尘粒子与光学玻璃' },
   { key: '文字排版', label: '文字排版', accent: '#ff5b37', desc: '电影级动态解码、百叶窗切割重影、瑞士网格画报、粒子文字、液态金属、水墨飞白与节奏歌词' },
   { key: '前端 UI 设计', label: '前端 UI 设计', accent: '#38bdf8', desc: '液态玻璃按钮、精密滑块与旋钮、分段器与下拉框、弹性开关与表单、拖拽抽屉、骨架屏与多级指令栏' },
@@ -169,7 +176,7 @@ interface RawSpecimenMeta {
 }
 
 /**
- * Curated 100-Specimen Showcase ordered from highest visual impact & design-engineering value
+ * Curated specimen showcase ordered from highest visual impact & design-engineering value
  * down to playful physics/audio experiments at the bottom.
  */
 const RAW_SPECIMENS: RawSpecimenMeta[] = [
@@ -290,6 +297,12 @@ const RAW_SPECIMENS: RawSpecimenMeta[] = [
   { id: 'spectrumdesk', title: '10 段模拟图形均衡器与 VU 指针表', subtitle: '双通道阻尼背光 VU 指针表 + 10 段真音频 EQ 推子与 32 段频谱', category: '均衡器控台', group: '趣味实验', tags: ['均衡器', 'eq', 'vu表', '频谱', '音频'], minHeight: 800 },
   { id: 'theremin', title: '隔空电磁感应特雷门琴舞台', subtitle: '胡桃木黄铜双天线电磁场 · 隔空控音高音量 + 音阶吸附与颤音', category: '特雷门琴', group: '趣味实验', tags: ['特雷门琴', '电磁', '乐器', '音频', '硬件'], minHeight: 780 },
   { id: 'nixieclock', title: '复古辉光管时钟与电子仪表台', subtitle: '6 枚苏联 IN-14 辉光管 + 防中毒阴极轮扫 + 相位变动率演算模式', category: '辉光管时钟', group: '趣味实验', tags: ['辉光管', '时钟', '复古', '硬件'], minHeight: 780 },
+
+  // === 10. CLANNAD 四季短章（保留原有标本编号） ===
+  { id: 'clannad-spring', title: '春 · 樱坂来信', subtitle: '拨动飘落的樱花，长按聚起花瓣，松手把心愿送上坡道。', category: 'Canvas 2D 互动叙事', group: 'CLANNAD 四季', tags: ['clannad', '四季', '樱花', 'spring'], minHeight: 680 },
+  { id: 'clannad-summer', title: '夏 · 风铃河岸', subtitle: '点按河面打水漂、拖动风铃，切换夏昼与萤夜。', category: 'Canvas 2D 互动叙事', group: 'CLANNAD 四季', tags: ['clannad', '四季', '风铃', 'summer'], minHeight: 680 },
+  { id: 'clannad-autumn', title: '秋 · 夕照书签', subtitle: '拨起山坡的枫叶，把夕阳里的一点回忆留在长椅旁。', category: 'Canvas 2D 互动叙事', group: 'CLANNAD 四季', tags: ['clannad', '四季', '枫叶', 'autumn'], minHeight: 680 },
+  { id: 'clannad-winter', title: '冬 · 雪中的归途', subtitle: '一步一步踏过雪地，走向亮着灯的山间小屋。', category: 'Canvas 2D 互动叙事', group: 'CLANNAD 四季', tags: ['clannad', '四季', '雪景', 'winter'], minHeight: 680 },
 ];
 
 const ALL_SPECIMENS: SpecimenMeta[] = RAW_SPECIMENS.map((item, idx) => ({
@@ -328,10 +341,13 @@ function LiveFpsReadout() {
 export function App() {
   useLenisScroll();
 
-  const [viewMode, setViewMode] = useState<ViewMode>('scroll');
-  const [activeGroup, setActiveGroup] = useState<FilterGroup>('全部');
-  const [selectedId, setSelectedId] = useState<string>('shaders');
-  const mountedSetRef = useRef<Set<string>>(new Set(['shaders']));
+  const [initialChapter] = useState(() => ALL_SPECIMENS.find(
+    (item) => item.group === 'CLANNAD 四季' && `#${item.id}` === window.location.hash
+  ));
+  const [viewMode, setViewMode] = useState<ViewMode>(initialChapter ? 'gallery' : 'scroll');
+  const [activeGroup, setActiveGroup] = useState<FilterGroup>(initialChapter?.group ?? '全部');
+  const [selectedId, setSelectedId] = useState<string>(initialChapter?.id ?? 'shaders');
+  const mountedSetRef = useRef<Set<string>>(new Set([initialChapter?.id ?? 'shaders']));
   const navActiveCountRef = useRef<HTMLSpanElement>(null);
   const atlasActiveCountRef = useRef<HTMLSpanElement>(null);
   const visibleLenRef = useRef<number>(ALL_SPECIMENS.length);
@@ -349,6 +365,7 @@ export function App() {
   const groupCounts = useMemo(() => {
     const counts: Record<FilterGroup, number> = {
       全部: ALL_SPECIMENS.length,
+      'CLANNAD 四季': 0,
       '光影与 VFX': 0,
       文字排版: 0,
       '前端 UI 设计': 0,
@@ -661,6 +678,14 @@ export function App() {
           return <SpectrumEQDesk />;
         case 'theremin':
           return <ThereminField />;
+        case 'clannad-spring':
+          return <ClannadSpring />;
+        case 'clannad-summer':
+          return <ClannadSummer />;
+        case 'clannad-autumn':
+          return <ClannadAutumn />;
+        case 'clannad-winter':
+          return <ClannadWinter />;
         case 'nixieclock':
           return <NixieClockDesk />;
         case 'pvcamera':
@@ -720,8 +745,8 @@ export function App() {
 
   const renderWithCodeButton = useCallback(
     (item: SpecimenMeta): ReactNode => (
-      <div className="specimen-frame">
-        <div className={`specimen-code-fab-wrap ${item.id === 'shaders' ? 'is-hero' : ''}`}>
+      <div className="specimen-frame" id={item.group === 'CLANNAD 四季' ? item.id : undefined}>
+        <div className={`specimen-code-fab-wrap ${item.id === 'shaders' ? 'is-hero' : item.group === 'CLANNAD 四季' ? 'is-chapter' : ''}`}>
           <div className="wrap specimen-code-fab-inner">
             <span
               className="specimen-group-chip"
@@ -747,7 +772,7 @@ export function App() {
     [renderSpecimen]
   );
 
-  // Memoize the 100-item virtualized scroll list so scroll-spy `selectedId` updates NEVER re-diff <main>!
+  // Memoize the virtualized scroll list so scroll-spy `selectedId` updates NEVER re-diff <main>!
   const scrollSpecimenList = useMemo(
     () =>
       visibleSpecimens.map((item, idx) => (
@@ -755,7 +780,7 @@ export function App() {
           key={`${activeGroup}-${item.id}`}
           id={item.id}
           title={`${item.code} ${item.title}`}
-          minHeight={item.id === 'story' ? 2880 : Math.max(960, item.minHeight ?? 960)}
+          minHeight={item.id === 'story' ? 2880 : item.group === 'CLANNAD 四季' ? 680 : Math.max(960, item.minHeight ?? 960)}
           initialMounted={idx === 0}
           onMountChange={handleMountChange}
           render={() => renderWithCodeButton(item)}
@@ -839,7 +864,7 @@ export function App() {
           type="button"
           className="lab-nav-brand"
           onClick={() => selectCategory('全部')}
-          aria-label="回到全馆 100 标本首屏"
+          aria-label="回到全馆首屏"
         >
           <span className="lab-nav-dot" />
           <span>动效实验室</span>
@@ -891,7 +916,7 @@ export function App() {
               setCmdOpen(true);
             }}
             style={{ maxWidth: 210, overflow: 'hidden', textOverflow: 'ellipsis' }}
-            title="点击打开 100 标本分类目录"
+            title="点击打开全馆分类目录"
           >
             {activeItem.code} {activeItem.title}
           </button>
@@ -926,7 +951,7 @@ export function App() {
             setCmdIdx(0);
             setCmdOpen(true);
           }}
-          title="打开全部 100 个动效标本分类极速检索 (Ctrl+K)"
+          title="打开全馆动效标本分类极速检索 (Ctrl+K)"
           style={{ cursor: 'pointer', color: 'var(--ink-primary)' }}
         >
           <Command size={11} color="#ff5b37" />
@@ -994,7 +1019,7 @@ export function App() {
                 onClick={() => selectCategory('全部')}
               >
                 <RotateCcw size={12} />
-                <span>查看全部 100 件</span>
+                <span>查看全部 {ALL_SPECIMENS.length} 件</span>
               </button>
             </div>
           </div>
@@ -1009,12 +1034,12 @@ export function App() {
         )}
       </main>
 
-      <section className="gallery-atlas-bar" aria-label="全馆 100 标本分类切换目录">
+      <section className="gallery-atlas-bar" aria-label="全馆标本分类切换目录">
         <div className="wrap">
           <div className="gallery-cat-row">
             <div>
               <div className="specimen-eyebrow" style={{ marginBottom: 6 }}>
-                动效实验室 · 100 大交互动效参考目录 ·{' '}
+                动效实验室 · {ALL_SPECIMENS.length} 大交互动效参考目录 ·{' '}
                 {viewMode === 'scroll' ? (
                   <>
                     当前显示「{activeGroup}」{visibleSpecimens.length} 件（视口虚拟化仅挂载{' '}
@@ -1109,7 +1134,7 @@ export function App() {
         <div className="wrap lab-footer-inner">
           <div>
             <strong style={{ color: 'var(--ink-primary)' }}>
-              Scrolltide 终极交互动效实验室 · 100 标本终极典藏版
+              Scrolltide 终极交互动效实验室 · {ALL_SPECIMENS.length} 件标本
             </strong>
             <span style={{ marginLeft: 12 }}>
               光影 VFX · 文字排版 · 前端 UI 设计 · 转场遮罩 · 运镜空间 · 任意处按 Ctrl+K 秒搜
@@ -1132,7 +1157,7 @@ export function App() {
           className="quick-cmd-backdrop"
           role="dialog"
           aria-modal="true"
-          aria-label="100 大动效参考分类检索"
+          aria-label="全馆动效参考分类检索"
           onClick={() => setCmdOpen(false)}
         >
           <div className="quick-cmd-modal" onClick={(e) => e.stopPropagation()}>

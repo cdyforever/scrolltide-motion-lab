@@ -1,0 +1,128 @@
+.clannad-spring {
+  width: min(1120px, calc(100% - 40px));
+  margin: 16px auto 70px;
+}
+
+.clannad-spring__stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(480px, 51vw, 590px);
+  background: #f8c6d9;
+  color: #fff9ef;
+  border-radius: 20px;
+  box-shadow: 0 22px 70px #120e2373;
+  user-select: none;
+}
+
+.clannad-spring__stage canvas,
+.clannad-spring__stage::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.clannad-spring__stage canvas {
+  touch-action: pan-y;
+  cursor: crosshair;
+  -webkit-touch-callout: none;
+}
+
+.clannad-spring__stage::after {
+  content: '';
+  pointer-events: none;
+  background: radial-gradient(ellipse 51% 62% at 6% 6%, #362844aa, transparent 90%),
+    linear-gradient(0deg, #2f2242d4, transparent 29%);
+}
+
+.clannad-spring__title, .clannad-spring__panel {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.clannad-spring__title {
+  top: clamp(23px, 5.4vw, 65px);
+  left: clamp(22px, 6.2vw, 81px);
+  text-shadow: 0 2px 18px #4f304e9e;
+}
+
+.clannad-spring__title span, .clannad-spring__story span {
+  color: #fff4d9;
+  font: 600 10px/1.4 'JetBrains Mono', monospace;
+  letter-spacing: 0.2em;
+}
+
+.clannad-spring__title h2 {
+  font: 400 clamp(32px, 6vw, 70px)/1.05 Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  color: #fffdf4;
+  margin: 10px 0 2px;
+  letter-spacing: 0.09em;
+}
+
+.clannad-spring__title p {
+  font: italic 400 clamp(20px, 3.4vw, 35px)/1.15 'Instrument Serif', Georgia, serif;
+  color: #ffeded;
+  margin: 8px 0;
+}
+
+.clannad-spring__panel {
+  left: clamp(17px, 4vw, 55px);
+  right: clamp(17px, 4vw, 55px);
+  bottom: clamp(17px, 4vw, 35px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.clannad-spring__story p {
+  margin: 5px 0 0;
+  color: #fffbf2;
+  font-size: clamp(13px, 2vw, 16px);
+  line-height: 1.5;
+  text-shadow: 0 1px 5px #271e38;
+}
+
+.clannad-spring__controls {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.clannad-spring__controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 24px;
+  color: #fff5f4;
+  border: 1px solid #ffeef88a;
+  background: #37223f94;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.clannad-spring__controls button:first-child {
+  padding: 0 16px;
+  background: #ffe2e9;
+  color: #502547;
+  font-size: 14px;
+}
+
+.clannad-spring__controls button:disabled { cursor: default; opacity: 0.58; }
+.clannad-spring__controls button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.clannad-spring__controls button:not(:disabled):hover { color: #502547; background-color: #fffbf1; }
+
+@media (max-width: 630px) {
+  .clannad-spring { width: calc(100% - 24px); }
+  .clannad-spring__stage { height: 485px; border-radius: 15px; }
+  .clannad-spring__stage::after {
+    background: linear-gradient(180deg, #392c5380, transparent 35%, transparent 59%, #31233bd9 99%);
+  }
+  .clannad-spring__panel { align-items: flex-start; flex-direction: column; }
+}

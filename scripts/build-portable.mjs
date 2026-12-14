@@ -40,10 +40,11 @@ async function run() {
     : '';
 
   // Remove the dev module entry script and inject inline <style> + inline IIFE <script>
-  let singleHtml = rawHtml
+  // Use replacement callbacks so JS/CSS tokens such as dollar-ampersand stay literal.
+  const singleHtml = rawHtml
     .replace(/<script[^>]*type="module"[^>]*src="\/src\/main\.tsx"[^>]*><\/script>/i, '')
-    .replace('</head>', `    <style>\n${cssCode}\n    </style>\n  </head>`)
-    .replace('</body>', `    <script>\n${jsCode}\n    </script>\n  </body>`);
+    .replace('</head>', () => `    <style>\n${cssCode}\n    </style>\n  </head>`)
+    .replace('</body>', () => `    <script>\n${jsCode}\n    </script>\n  </body>`);
 
   fs.writeFileSync(outputHtmlPath, singleHtml, 'utf8');
 

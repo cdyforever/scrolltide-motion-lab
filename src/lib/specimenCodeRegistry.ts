@@ -1,5 +1,14 @@
 import tokensCss from '../styles/tokens.css?raw';
 
+import ClannadSpringTsx from '../components/ClannadSpring.tsx?raw';
+import ClannadSpringCss from '../components/ClannadSpring.css?raw';
+import ClannadSummerTsx from '../components/ClannadSummer.tsx?raw';
+import ClannadSummerCss from '../components/ClannadSummer.css?raw';
+import ClannadAutumnTsx from '../components/ClannadAutumn.tsx?raw';
+import ClannadAutumnCss from '../components/ClannadAutumn.css?raw';
+import ClannadWinterTsx from '../components/ClannadWinter.tsx?raw';
+import ClannadWinterCss from '../components/ClannadWinter.css?raw';
+
 import ShaderHeroTsx from '../components/ShaderHero.tsx?raw';
 import ShaderHeroCss from '../components/ShaderHero.css?raw';
 import ShaderPresetsTs from '../shaders/presets.ts?raw';
@@ -935,6 +944,38 @@ export const SPECIMEN_SOURCES: Record<string, SpecimenSourceBundle> = {
     dependencies: ['react', 'lucide-react'],
     tsx: ThereminFieldTsx,
     css: ThereminFieldCss,
+  },
+  'clannad-spring': {
+    componentName: 'ClannadSpring',
+    fileName: 'ClannadSpring.tsx',
+    cssFileName: 'ClannadSpring.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: ClannadSpringTsx,
+    css: ClannadSpringCss,
+  },
+  'clannad-summer': {
+    componentName: 'ClannadSummer',
+    fileName: 'ClannadSummer.tsx',
+    cssFileName: 'ClannadSummer.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: ClannadSummerTsx,
+    css: ClannadSummerCss,
+  },
+  'clannad-autumn': {
+    componentName: 'ClannadAutumn',
+    fileName: 'ClannadAutumn.tsx',
+    cssFileName: 'ClannadAutumn.css',
+    dependencies: ['react', 'lucide-react'],
+    tsx: ClannadAutumnTsx,
+    css: ClannadAutumnCss,
+  },
+  'clannad-winter': {
+    componentName: 'ClannadWinter',
+    fileName: 'ClannadWinter.tsx',
+    cssFileName: 'ClannadWinter.css',
+    dependencies: ['react'],
+    tsx: ClannadWinterTsx,
+    css: ClannadWinterCss,
   },
   nixieclock: {
     componentName: 'NixieClockDesk',

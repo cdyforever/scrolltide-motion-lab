@@ -1,0 +1,121 @@
+.clannad-autumn {
+  width: min(1120px, calc(100% - 40px));
+  margin: 16px auto 70px;
+}
+
+.clannad-autumn__stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(480px, 50vw, 560px);
+  border: 1px solid #9b503f;
+  border-radius: 20px;
+  color: #fff7dc;
+  background: #7d3b4b;
+  box-shadow: 0 24px 85px #702a1e36;
+  user-select: none;
+}
+
+.clannad-autumn__stage canvas,
+.clannad-autumn__stage::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.clannad-autumn__stage canvas:active { cursor: grabbing; }
+.clannad-autumn__stage canvas:focus-visible { outline: 2px solid #fff3bd; outline-offset: -5px; }
+.clannad-autumn__stage::after {
+  content: '';
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 56% 67% at 5% 8%, #260d25ba, transparent 80%),
+    linear-gradient(0deg, #1a0c20ea, transparent 24%);
+}
+
+.clannad-autumn__stage header, .clannad-autumn__stage footer {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  text-shadow: 0 2px 15px #42152b;
+}
+
+.clannad-autumn__stage header {
+  top: clamp(23px, 5.4vw, 65px);
+  left: clamp(22px, 6.2vw, 81px);
+}
+
+.clannad-autumn__stage header span,
+.clannad-autumn__memory span {
+  font: 600 10px/1.4 var(--font-mono);
+  letter-spacing: .2em;
+  color: #ffe8b7;
+}
+
+.clannad-autumn__stage h2 {
+  margin: 10px 0 2px;
+  font: 400 clamp(32px, 6vw, 70px)/1.05 Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  letter-spacing: .09em;
+}
+.clannad-autumn__stage header p {
+  margin: 8px 0;
+  font: italic 400 clamp(20px, 3.4vw, 35px)/1.15 var(--font-serif);
+}
+
+.clannad-autumn__stage footer {
+  left: clamp(17px, 4vw, 55px);
+  right: clamp(17px, 4vw, 55px);
+  bottom: clamp(17px, 4vw, 35px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: clamp(13px, 2vw, 16px);
+  line-height: 1.5;
+}
+.clannad-autumn__memory p {
+  margin: 3px 0 0;
+  text-wrap: balance;
+}
+.clannad-autumn__controls {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  pointer-events: auto;
+}
+.clannad-autumn__controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  color: #fffce0;
+  background: #491f28a1;
+  border: 1px solid #ffc68392;
+  border-radius: 24px;
+  white-space: nowrap;
+}
+.clannad-autumn__controls button:first-child { background: #fff3c8; color: #612622; }
+.clannad-autumn__controls button:hover { box-shadow: 0 0 24px #ffcf8473; }
+.clannad-autumn__controls button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+@media (max-width: 680px) {
+  .clannad-autumn__stage footer { flex-direction: column; gap: 7px; align-items: flex-start; }
+  .clannad-autumn__stage::after {
+    background: radial-gradient(ellipse 90% 55% at 5% 8%, #260d25bd, transparent 83%),
+      linear-gradient(0deg, #1a0c20f0, transparent 35%);
+  }
+  .clannad-autumn__controls button { padding: 0 11px; }
+  .clannad-autumn__memory span { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .clannad-autumn__memory p { animation: clannad-autumn-read .65s ease-out; }
+  @keyframes clannad-autumn-read {
+    from { opacity: 0; transform: translateY(5px); }
+  }
+}

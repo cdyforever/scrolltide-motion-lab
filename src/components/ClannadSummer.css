@@ -1,0 +1,96 @@
+.clannad-summer {
+  width: min(1120px, calc(100% - 40px));
+  margin: 16px auto 70px;
+}
+.clannad-summer__stage {
+  position: relative;
+  height: clamp(480px, 50vw, 560px);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 20px;
+  border: 1px solid #518cb2;
+  color: #fffbe9;
+  background: #236c98;
+  box-shadow: 0 24px 85px #0c28386b;
+}
+.clannad-summer__stage canvas, .clannad-summer__stage::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.clannad-summer__stage::after {
+  content: '';
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 55% at top left,#001f51b0, transparent),
+    linear-gradient(0deg,#051c36de,transparent 24%);
+}
+.clannad-summer__stage header, .clannad-summer__stage footer {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+.clannad-summer__stage header {
+  top: clamp(23px, 5.4vw, 65px);
+  left: clamp(22px, 6.2vw, 81px);
+  text-shadow: 0 2px 18px #082a54b0;
+}
+.clannad-summer__stage header span {
+  font: 600 10px/1.4 var(--font-mono);
+  letter-spacing: .2em;
+}
+.clannad-summer__stage h2 {
+  margin: 10px 0 2px;
+  font: 400 clamp(32px, 6vw, 70px)/1.05 Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  letter-spacing: .09em;
+}
+.clannad-summer__stage header p {
+  margin: 8px 0;
+  font: italic 400 clamp(20px, 3.4vw, 35px)/1.15 var(--font-serif);
+}
+.clannad-summer__stage footer {
+  left: clamp(17px, 4vw, 55px);
+  right: clamp(17px, 4vw, 55px);
+  bottom: clamp(17px, 4vw, 35px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: clamp(13px, 2vw, 16px);
+  line-height: 1.5;
+  text-shadow: 0 2px 9px #011134;
+}
+.clannad-summer__actions {
+  display: flex;
+  flex-shrink: 0;
+  pointer-events: auto;
+  gap: 8px;
+}
+.clannad-summer__actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 11px;
+  border-radius: 26px;
+  border: 1px solid #b7e9ef94;
+  color: #fffcec;
+  background: #08253da6;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.clannad-summer__actions button:first-child { color: #12344a; background: #fffdd7; }
+.clannad-summer__actions button:hover { box-shadow: 0 0 24px #dcf7ff66; }
+.clannad-summer__actions button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+@media (max-width: 680px) {
+  .clannad-summer { width: calc(100% - 24px); }
+  .clannad-summer__stage { height: 485px; border-radius: 15px; }
+  .clannad-summer__stage footer { flex-direction: column; align-items: flex-start; }
+  .clannad-summer__actions { flex-wrap: wrap; gap: 5px; }
+  .clannad-summer__actions button { padding: 0 8px; }
+}

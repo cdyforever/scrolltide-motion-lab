@@ -1,0 +1,18 @@
+.clannad-winter{width:min(1120px,calc(100% - 40px));margin:16px auto 70px}
+.clannad-winter__stage{position:relative;isolation:isolate;min-height:480px;height:clamp(480px,51vw,590px);overflow:hidden;border:1px solid #435478;border-radius:20px;background:#243655;color:#fff0da;box-shadow:0 24px 85px #101522b3}
+.clannad-winter__stage canvas,.clannad-winter__grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.clannad-winter__grain{background:radial-gradient(ellipse at 65% 43%,transparent 32%,#111b3980),linear-gradient(180deg,transparent 70%,#151d38dd 100%);z-index:1}
+.clannad-winter__title,.clannad-winter__panel{position:absolute;z-index:2}
+.clannad-winter__title{top:clamp(23px,5.4vw,65px);left:clamp(22px,6.2vw,81px);text-shadow:0 2px 30px #121d39}
+.clannad-winter__title span,.clannad-winter__count{font:600 10px/1.4 'JetBrains Mono',monospace;letter-spacing:.20em;color:#f9e9cd}
+.clannad-winter__title h2{margin:10px 0 2px;color:#fff5e7;font:400 clamp(32px,6vw,70px)/1.05 Georgia,'Songti SC','Noto Serif CJK SC',serif;letter-spacing:.09em}
+.clannad-winter__title p{font:italic 400 clamp(20px,3.4vw,35px)/1.15 'Instrument Serif',Georgia,serif;margin:8px 0;color:#fae2c7}
+.clannad-winter__panel{left:clamp(17px,4vw,55px);right:clamp(17px,4vw,55px);bottom:clamp(17px,4vw,35px);display:flex;gap:12px;align-items:flex-end;justify-content:space-between}
+.clannad-winter__story p{margin:5px 0 0;font-size:clamp(13px,2vw,16px);color:#fff1dc;line-height:1.5;text-shadow:0 2px 10px #0d1328}
+.clannad-winter__controls{display:flex;flex-shrink:0;gap:8px}
+.clannad-winter__controls button{min-height:44px;padding:0 14px;border-radius:28px;border:1px solid #ffdc9d88;background:#251f358f;color:#fff0d3;cursor:pointer;font:inherit;white-space:nowrap}
+.clannad-winter__controls button:first-child:not(:disabled){background:#ffe3a8;color:#312339}
+.clannad-winter__controls button:not(:disabled):hover{box-shadow:0 0 24px #ffdba858}
+.clannad-winter__controls button:disabled{opacity:.54;cursor:default}
+.clannad-winter__controls button:focus-visible{outline:2px solid #fff3cd;outline-offset:4px}
+@media(max-width:630px){.clannad-winter{width:calc(100% - 24px)}.clannad-winter__panel{align-items:flex-start;flex-direction:column}.clannad-winter__stage{height:485px;border-radius:15px}}
